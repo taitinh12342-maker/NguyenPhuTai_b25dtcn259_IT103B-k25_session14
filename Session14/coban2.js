@@ -1,0 +1,32 @@
+const form = document.getElementById("product-form");
+const productNameInput = document.getElementById("product-name");
+const productPriceInput = document.getElementById("product-price");
+const productList = document.getElementById("product-list");
+form.addEventListener("submit", function (event) {
+  event.preventDefault();
+  const name = productNameInput.value.trim();
+  const price = productPriceInput.value.trim();
+
+  if (name === "" || price === "") {
+    alert("Vui lòng nhập đầy đủ thông tin!");
+    return;
+  }
+
+  const product = {
+    name: name,
+    price: Number(price),
+  };
+
+  const li = document.createElement("li");
+  li.classList.add("product-item");
+
+  li.innerHTML = `
+        <span>${product.name}</span> - 
+        <strong>${product.price.toLocaleString()} VND</strong>
+    `;
+
+  productList.appendChild(li);
+
+  productNameInput.value = "";
+  productPriceInput.value = "";
+});
